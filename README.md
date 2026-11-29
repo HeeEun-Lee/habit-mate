@@ -60,11 +60,14 @@ HabitMate는 **TDD(Test-Driven Development)** 원칙에 따라 설계되었습�
 | `HabitTest` | `Habit` 객체의 기본 동작 검증 |
 | `HabitsTest` | 일급 컬렉션 `Habits`의 로직(완료율, 불변성 등) 테스트 |
 | `HabitServiceTest` | 서비스 로직 및 예외 처리 검증 |
-| `HabitMateApplicationTest` | 전체 애플리케이션 구동 통합 테스트 |
+| `HabitRepositoryTest` | 습관 저장, 조회, 삭제 검증 |
+| `AuthControllerTest` | 회원가입, 로그인, 잘못된 비밀번호 처리 검증 |
+| `UserHabitIntegrationTest` | User와 Habit 연관관계 매핑 통합 테스트 |
+| `HabitMateApplicationTests` | 전체 애플리케이션 구동 테스트 |
 
 ## 🔧 실행 방법
 ### 1) 저장소 클론
-   `git clone https://github.com/서진희/habit-mate.git` 
+   `git clone https://github.com/HeeEun-Lee/habit-mate.git`
 
    `cd habit-mate`
 
@@ -77,11 +80,15 @@ HabitMate는 **TDD(Test-Driven Development)** 원칙에 따라 설계되었습�
 
 `cp src/main/resources/application.yml.example src/main/resources/application.yml`
 
+> `jwt.secret`은 32바이트(영문 32자) 이상이어야 합니다. 짧으면 JWT 서명 키 생성에 실패해 서버가 시작되지 않습니다.
+
  >Windows 사용자는 application.yml.example을 복사하여
 같은 디렉토리에 application.yml로 이름만 변경해 주세요.
 
-### 3) 실행
+### 3) 실행 (Java 21)
    `./gradlew bootRun`
+
+   테스트: `./gradlew test`
 
 ### 4) Swagger 문서 접속
    `http://localhost:8080/swagger-ui/index.html`
